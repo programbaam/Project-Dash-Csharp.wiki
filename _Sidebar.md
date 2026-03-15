@@ -2,6 +2,7 @@
 
 ### 📏 Standards
 * [[코딩 컨벤션|01-Convention-Coding]]
+* [[커밋 컨벤션|05-Convention-Commit]]
 
 ### 🏗️ Architecture
 * [[엔진 아키텍처|02-Arch-Engine]]
