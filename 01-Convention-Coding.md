@@ -1,3 +1,5 @@
+# 코딩 컨벤션
+
 ## 명확한 변수 명명하기
 
 ## bool 변수 명명 - is, has, can, isDone, canExit, should 접두사
