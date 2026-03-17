@@ -180,7 +180,7 @@ sequenceDiagram
             Note right of GM: Destroy 해당 과정될 객체는 동기화(5)에서 과정에서<br>다른 매니저 Set에서 제외가 되었어야 함.
             GM->>+SM: ActiveScene.Destroy()
             SM->>+S: Destroy() - 
-            S->>+GO: Destroy() - 기존 Components 객체들 Set 순회 - Destroy 함수 호출
+            S->>+GO: Destroy() - 기존 GameObjects 객체들 Set 순회 - Destroy 함수 호출
             Note right of GO: Destroy() - 컴포넌트의 멤버 객체가 가리키는 메모리 참조 정리
             GO-->>-S: 
             Note right of S: deleteGameObjects 객체들 Set 순회 - Destroy 함수 호출
