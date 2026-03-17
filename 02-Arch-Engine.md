@@ -138,3 +138,59 @@ sequenceDiagram
         end
     end
 ```
+
+### SceneManager
+
+```mermaid
+sequenceDiagram
+    participant GM as GameManager
+    participant SM as SceneManager
+    participant S as Scene
+    participant GO as GameObject
+
+    loop GameLoop
+        Note over GM, GO: [1. Init - New객체Set 순회 - 깨우기]
+        GM->>+SM: ActiveScene.Init()
+        SM->>+S: Init() - 기존 Set으로 옮기고 SyncSet.new객체Set 추가
+        Note right of S: 기존에 등록된<br/>newGameObjects 객체들 Set 순회
+        S->>+GO: Init() - 기존 Set으로 옮기고 SyncSet.new객체Set 추가
+        Note right of GO: 기존에 등록된<br/>newComponents 객체들 Set 순회
+        
+        GO-->>-S:
+        S-->>-SM:
+        SM-->>-GM:
+        
+        Note over GM: [2. InputManager.Input 입력 순회]
+
+        Note over GM, GO: [3. Update - 기존 객체 Set 순회 - Update 함수들 호출]
+        GM->>+SM: ActiveScene.Update()
+        SM->>+S: Update() - 기존 GameObjects 객체들 Set 순회 - Update 함수 호출
+        S->>+GO: Update() - 기존 Components 객체들 Set 순회 - Update 함수 호출
+        Note right of GO: Update 함수 로직에 의한 <br/>신규/삭제 게임오브젝트 및 컴포넌트 SyncSet.new객체set, delete객체set 추가
+        GO-->>-S: 
+        S-->>-SM:
+        SM-->>-GM:
+
+        Note over GM: [4. RendererManager.Render 렌더 순회]
+
+        Note over GM: [5. 생성/삭제 동기화 - SyncSet을 통한 객체매니저.동기화 함수<br>해당 매니저 set에서 추가 및 제외]
+
+        Note over GM, GO: [6. Destroy - 메모리 참조 제거 ]
+        rect rgb(200, 220, 255)
+            Note right of GM: Destroy 해당 과정될 객체는 동기화(5)에서 과정에서<br>다른 매니저 Set에서 제외가 되었어야 함.
+            GM->>+SM: ActiveScene.Destroy()
+            SM->>+S: Destroy() - 
+            S->>+GO: Destroy() - 기존 Components 객체들 Set 순회 - Destroy 함수 호출
+            Note right of GO: Destroy() - 컴포넌트의 멤버 객체가 가리키는 메모리 참조 정리
+            GO-->>-S: 
+            Note right of S: deleteGameObjects 객체들 Set 순회 - Destroy 함수 호출
+            S->>+GO:
+            Note right of GO: Destroy() - 컴포넌트의 멤버 객체가 가리키는 메모리 참조 정리
+            GO-->>-S: 
+            S-->>-SM:
+            SM-->>-GM:
+        end
+    end
+
+```
+
